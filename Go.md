@@ -1,16 +1,9 @@
-# Lecture 1
-### Declaration
-***
- Есть два способа объявить переменную
-1. var
+## Example of colorful code in Markdown
 
-использовать var:
+Here's an example of a code block with syntax highlighting for Python:
 
-``var a, b = 1, 2
-
-Нельзя объявлять переменную внутри функции два раза:
-
-``var a, b = 1, 2
-var a, c = 2, 3
-
-
+```python
+def say_hello(name):
+    print("Hello, " + name + "!")
+    
+say_hello("World")
