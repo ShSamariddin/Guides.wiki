@@ -92,5 +92,10 @@ func main() {
 	if a == b { //Error: invalid operation: a == b (mismatched types OldType and NewType) 
 		print("samtry")
 	}
+        //мы можем сделать cast, чтобы можно было сравнить
+        var c NewType = NewType(a)
+        if b == c { //it's ok
+		print("samtry")
+	}
 }
 ```
