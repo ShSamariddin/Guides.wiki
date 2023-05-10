@@ -47,14 +47,32 @@
 > * Неименованный аргумент задаются как обычный аргумент, они идут подряд в командной строке 
 > * Если запустить данную программу с неименованными аргументами, то они будут храниться в ```flag.Args()``` как массив в исходном порядке.
 > 
->пример запуска go run main.go 1 2 3 
+> go run main.go 1 2 3 
 >```Go
 >import (
 >	"flag"
+>       "fmt"
 >)
 > func main() {
 >	flag.Parse()
 >	fmt.Println(strings.Join(flag.Args(), *sep)) //1 2 3
 >}
 >```
-
+2. Именованный 
+> Именованный аргумент задаются следующим образом 
+> 
+> gio run main.go -consoleName=samtry
+>```Go
+> import (
+>	"flag"
+>	"fmt"
+>)
+>
+>var (
+>	sign = flag.String("consoleName", "default is nothing", "group of people name")
+>)
+>
+>func main() {
+>	flag.Parse()
+>	fmt.Println(*sign)
+>}
