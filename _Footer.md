@@ -1,3 +1,3 @@
-<pre><code>```python
+```python
 name = "samtry
-```</code></pre>
+```
