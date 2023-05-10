@@ -1,7 +1,7 @@
 # Lecture 1
 ***
 ### Declaration
-Существует два способа объявить переменную
+Существует несколько способа объявить переменную
 >1. "var"
 >>```Go
 >>var a, b = 1, 2
@@ -25,6 +25,11 @@
 >>a, b := 1, 2
 >>a, b := 1, 2 //no new variables on left side of :=
 >>```
+>3. "new"
+>>```Go
+>> t := new(int)
+>>```
+>> new создает переменную с указанным типом и возвращает ссылку на нее
 ### pointers
 указатели в go работают почти также как и в плюсах
 >```Go
@@ -61,7 +66,7 @@
 2. Именованный 
 > Именованный аргумент задаются следующим образом 
 > 
-> gio run main.go -consoleName=samtry
+> go run main.go -consoleName=samtry
 >```Go
 > import (
 >	"flag"
@@ -76,3 +81,16 @@
 >	flag.Parse()
 >	fmt.Println(*sign)
 >}
+### type declaration
+Можно задать новый тип на основе существующего для того, чтобы избежать ошибок при сравнении двух одинаковых типов, но относящихся к разным сущностям. Например, если у нас есть рост и вес, которые измеряются в float, мы можем их сравнить в коде, но логически это две разные сущности. Для таких случаев мы можем воспользоваться type, чтобы их нельзя было сравнить.
+```Go
+type OldType int
+type NewType int
+func main() {
+	var a OldType = 2
+	var b NewType = 2
+	if a == b { //Error: invalid operation: a == b (mismatched types OldType and NewType) 
+		print("samtry")
+	}
+}
+```
