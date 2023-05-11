@@ -132,4 +132,38 @@ s[i] -  обращается к i-тому байту(не символу)
 >str := `samtry
 >this`
 >fmt.Printf("%s", str)//"samtry\nthis"
->``` 
+>```
+### size
+* len()
+Возвращает количетво байтов в строке
+* RuneCountInString
+Возвращает количество символов
+### convert
+* []rune - это метод конвертации строки в массив символов
+>```Go
+>str := "samtry"
+>chStr := []rune(str) //каждый символ будет занимать 32 бита
+>```
+>Это нужно для конвертации строки, который содержит не ASCII символ
+* []byte
+>```
+>str := "samtry"
+>chStr := []byte(str) //каждый символ будет занимать 8 бит
+>```
+> Это нужно для конвертации строки, который содержит только ASCII символ
+### Buffer
+buffer работает быстрее конкатенации  
+```Go
+func intsToString(values []int) string{
+  var buf bytes.Buffer
+  buf.WriteByte('[')
+  for i, v :=. range values {
+    if i > 0 {
+      buf.WriteString(", ") //записать строку
+    }
+    fmt.Fprintf(&buf, "%d", v)//можно записать не в консоль а внутри buf
+  }
+  buf.WriteByte(']')
+  return buf.String()
+}
+```
