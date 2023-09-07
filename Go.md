@@ -316,3 +316,17 @@ for key, val := range ages {
    fmt.Printf("name: %s, value: %d\n", key, val)
 }
 ```
+## Set
+Сет как таковой нет в golang, но можно использовать map
+```Go
+    mySet := make(map[string]interface{})
+
+    // Добавляем элементы в множество
+    mySet["banana"] = nil
+
+    // Проверяем наличие элемента в множестве
+    if _, ok := mySet["banana"]; ok {
+        fmt.Println("Banana exists in the set")
+    }
+
+```
