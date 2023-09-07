@@ -268,5 +268,51 @@ mySlice = append(mySlice, mySecondSlice...)
 copy(mySlice[i:], mySlice[i + 1:])
 mySlice = mySlice[:len(mySlice) - 1]
 ```
-
- 
+## Map
+### Объявление
+```Go
+ages := make(map[string]int)
+ages["sam"] = 31
+ages["try"] = 34
+```
+или 
+```Go
+ages := map[string]int{
+    "sam": 31
+    "try": 34
+}
+```
+### Update
+```Go
+ages["sam"] += 1//32
+ages["sam"] ++//33
+_ = &ages["bob"] /нельзя брать ссылку
+```
+### Проверка ключа
+```Go
+age, ok := ages["samar"]
+if !ok {
+//samar is not a key
+}
+```
+or
+```Go
+if age, ok := ages["sam"]; !ok {}
+```
+### delete
+1.
+```Go
+delete(ages, "key")
+```
+2. утверждается, что такое удаление работает за o(1) 
+```Go
+for key := range ages {
+   delete(ages, key)
+}
+```
+### loop
+```Go
+for key, val := range ages {
+   fmt.Printf("name: %s, value: %d\n", key, val)
+}
+```
