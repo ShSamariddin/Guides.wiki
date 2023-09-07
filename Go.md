@@ -216,3 +216,57 @@ var r = [3]int{1, 2} //{1, 2, 0}
 var d = [...]int{1, 2, 3} //{1, 2, 3}
 var h = [...]int[1:-1, 3:2, 5: 4}//{-1, 0, 3, 0, 4}
 ``` 
+## Slices
+### Объявление
+Здесь логика аналогична логике для вектора в языке C++
+```Go
+mySlice := make([]int, len, cap)// len -это длина,  cap - капасити
+```
+Когда мы создаем slice  таким образом у нас создаются cap  неявных элемента и len из них доступны нам.
+### print slice
+```Go
+for i := 0; i < len(mySlice); i++ {
+    fmt.Printf("%d ", mySlice[i])
+}
+```
+### функции
+* Длину и капасти можно узнать следующим образом
+```Go
+len(mySlice)// длина
+cap(mySlice)//капасити
+```
+* срез указывает на главный слайс и если в каком-то из них поменять какой-то элемент то они все поменяются 
+```Go
+mySlice := make([]int, 2, 3)
+part1 := mySlice[:1]
+part1[0] = 1
+part1 = append(part1, 2)
+part2 := mySlice[:2]
+//print part1 -> 1, 2
+//print part2 -> 1, 2
+```
+* Так же есть функция append
+```Go
+mySlice := make([]int, 2, 3)
+//print mySlice -> 0, 0
+//cap: 3, len: 2 
+mySlice = append(mySlice, 3, 4, 5)
+//cap: 6, len 5 когда капастит заканчивается slice автоматический копируется в новый с увеличенным капасити в два раза  
+//print mySlice -> 0 0 3 4 5
+mySecondSlice := make([]int, 0, 3)
+mySecondSlice = append(mySecondSlice, 6, 7, 8)
+mySlice = append(mySlice, mySecondSlice...)
+```
+* delete
+```Go
+// i = 2
+//mySlice = 1 2 3 4 5 6
+//mySlice[i:] = 3 4 5 6
+// mySlice[i + 1:] = 4 5 6
+//Когда мы выполняем операцию copy, мы фактически заменяем элементы с позиции i до конца на элементы с позиции i+1 до конца.
+//То есть результатом будет последовательность 1, 2, 4, 5, 6, 6. Затем нам нужно удалить последний элемент.
+copy(mySlice[i:], mySlice[i + 1:])
+mySlice = mySlice[:len(mySlice) - 1]
+```
+
+ 
