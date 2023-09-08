@@ -330,3 +330,38 @@ for key, val := range ages {
     }
 
 ```
+## Struct
+### Инициализация
+```Go
+type Point struct {X, Y int}
+P := Point{1, 2} //можно но не приветсвуется
+P := Point{X: 1, Y: 2} //ok
+```
+### Сравнения структур
+```Go
+type Point struct {X, Y int}
+P := Point{X: 1, Y: 2}
+q := Point{X: 1, Y: 2}
+(p.X == q.X and p.Y == q.Y) // True
+(p == q) // True
+```
+Однако в Go нельзя писать кастомные операторы ==, как это делается в C++.
+### struct embedding 
+Это способ использование одной структуры внутри другой
+```Go
+type Sam struct{
+   A: int
+}
+type Try struct{
+   Sam
+   B: int
+}
+samtry := Try{
+    Sam: Sam{A: 2}
+    B: 3
+}
+fmt.Println(samtry.A)// 2
+fmt.Println(samtry.Sam.A)// 2
+```
+Если есть пересечение полей между двумя структурами, и в структуре 'try' также существует поле с названием 'A', то нам пришлось бы обращаться к этому полю, указывая 'Sam'
+**Но это не наследование, так как нельзя переопределять**
