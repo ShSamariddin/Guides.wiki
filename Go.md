@@ -365,3 +365,123 @@ fmt.Println(samtry.Sam.A)// 2
 ```
 * Если есть пересечение полей между двумя структурами, и в структуре 'try' также существует поле с названием 'A', то нам пришлось бы обращаться к этому полю, указывая 'Sam'
 * Но это не наследование, так как нельзя переопределять
+## Json
+```Go
+type Movie struct {
+   Title string
+   Year  int `json: "year"`
+   Color bool `json: "color, omitempty"`
+   Actors []string
+}
+```
+
+Параметры json нужен для сериализации и десериализации класса 
+omitempty - ставиться тогда, когда мы не хотим конвертировать нулевое значение поля в json
+
+### Marshal
+```Go
+data, err = json.Marshal(movies)
+err = json.Unmarshal(data, &movies)
+```
+
+## Function
+### обычная функция
+```Go
+func name(parameter-list) (result-list) {
+}
+```
+можно сократить параметры
+```Go
+func f(a, b, c int, s string) {
+}
+```
+### multiple return values
+```Go
+func f() (int, int, int){
+    return 1, 2, 3
+}
+```
+### named return value
+Можно написать имена возвращаемых значений, и затем внутри кода можно будет присвоить этим переменным значение, и нет необходимости использовать return
+```Go
+func f() (name, surname string, age int){
+    age = 24
+    name, surname = "samar", "sharipov"
+}
+```
+### переменный число аргументов
+```Go
+func sum(vals ...int) int {
+   total := 0
+   for _, val := range vals {
+     total += val
+   }
+   return total 
+}
+values := []int{1, 2, 3, 4}
+sum(valuees...)
+sum(0, values) //compilation error 
+```
+### функция как переменная 
+```Go
+func add(a, b int) int {
+	return a + b
+}
+var myFunc func(int, int) int // Объявляем переменную типа функции
+myFunc = add                  // Присваиваем функцию переменной
+result := myFunc(2, 3)        // Вызываем функцию через переменную
+fmt.Println(result)           // Вывод: 5
+```
+### функция как параметр функции
+``` Go
+func myFunction(x int) int {
+    return x * 2
+}
+func processFunction(fn func(int) int, y int) int {
+    result := fn(y)
+    return result
+}
+
+result := processFunction(myFunction, 5)
+fmt.Println(result) // Вывод: 10
+``` 
+### функция внутри функции 
+```Go
+
+func outerFunction() {
+	outerVariable := "Я внешняя функция"
+
+	// Вложенная функция
+	innerFunction := func() {
+		fmt.Println(outerVariable) // Имеет доступ к outerVariable
+		fmt.Println("Я вложенная функция")
+	}
+
+	// Вызываем вложенную функцию
+	innerFunction()
+}
+```
+## Errors 
+Есть неявное соглашение в том, что если функция возвращает ошибку, то ошибка должна быть передана как последний возвращаемый аргумент в функции
+```Go
+func f() (int, int, error){
+} 
+```
+так же если у вас функции вызываються рекурсивно то каждая функция, который получает ошибку должен дополнить ее и передать выше, чтобы по ошибки легче было понятно стектрейс  
+```Go
+doc, err := html.Parse(resp.Body)
+if err != nil {
+    return nil, fmt.Errorf("parsing %s as HTML: %w", url, err
+}
+```
+%w - это для ошибок
+fmt.Errorf() - функция который дописывает ошибку и возвращает полученный результат
+В этом примере мы дополнили функцию строкой из url, чтобы потом по ошибке понять какую ссылку мы не смогли распарсить
+
+### io
+```Go
+   r, _, err := in.ReadRune()
+   if err == io.EOF {
+     break // прочитали конец файла
+   }
+```
