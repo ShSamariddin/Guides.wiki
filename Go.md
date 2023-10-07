@@ -511,7 +511,7 @@ fmt.Errorf() - функция который дописывает ошибку �
 > s.Square()
 > s.MyMethod() //Значение: 4
 > ```
-можно так же создать новый тип и reciever применить к этому типу
+можно так же создать новый тип и receiver применить к этому типу
 > ```Go
 > type StructList []MyStruct 
 > func (s StructList) SquareSum() int{
@@ -522,4 +522,7 @@ fmt.Errorf() - функция который дописывает ошибку �
 > 	return sum
 > }
 >
+> s := StructList{{Value: 2}, {Value: 3}}
+> fmt.Println(s.SquareSum())
 > ```
+### Embedding receiver 
