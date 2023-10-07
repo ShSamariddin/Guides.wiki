@@ -289,8 +289,8 @@ fmt.Println(a, b, c, d) // 1, 1, 2, 2
 > _ = &ages["bob"] /нельзя брать ссылку
 > ```
 ### Проверка ключа
-```Go
-age, ok := ages["samar"]
+> ```Go
+> age, ok := ages["samar"]
 > if !ok {
 > //samar is not a key
 > }
