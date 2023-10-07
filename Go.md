@@ -527,27 +527,28 @@ fmt.Errorf() - функция который дописывает ошибку �
 > ```
 ### Embedding receiver
 
-```Go
-type MyStruct struct {
-	Value int
-}
-
-// Метод для структуры MyStruct
-func (a MyStruct) Sum(b MyStruct) {
-	a.Value = a.Value + b.Value
-}
-
-type EmbedStruct struct {
-	MyStruct
-	name string
-}
-x := MyStruct{Value: 2}
-y := MyStruct{Value: 3}
-x.Sum(y)
-fmt.Println(x.Value)//5
-a := EmbedStruct{MyStruct: MyStruct{Value: 2}, name: "sam"}
-b := EmbedStruct{MyStruct: MyStruct{Value: 5}, name: "sam"}
-//Заметим что мы передали MyStruct явно, так как receiver method принимает тип MyStruct поэтому мы не можем сделать a.Sum(b)
-a.Sum(b.MyStruct)
-fmt.Println(a.Value)//7
-```
+> ```Go
+> type MyStruct struct {
+> 	Value int
+> }
+> 
+> // Метод для структуры MyStruct
+> func (a MyStruct) Sum(b MyStruct) {
+> 	a.Value = a.Value + b.Value
+> }
+> 
+> type EmbedStruct struct {
+> 	MyStruct
+> 	name string
+> }
+> x := MyStruct{Value: 2}
+> y := MyStruct{Value: 3}
+> x.Sum(y)
+> fmt.Println(x.Value)//5
+> a := EmbedStruct{MyStruct: MyStruct{Value: 2}, name: "sam"}
+> b := EmbedStruct{MyStruct: MyStruct{Value: 5}, name: "sam"}
+> 
+> //Заметим что мы передали MyStruct явно, так как receiver method принимает тип MyStruct поэтому мы не можем сделать a.Sum(b)
+> a.Sum(b.MyStruct)
+> fmt.Println(a.Value)//7
+> ```
