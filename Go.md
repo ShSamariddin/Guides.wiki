@@ -294,7 +294,7 @@ fmt.Println(a, b, c, d) // 1, 1, 2, 2
 > if !ok {
 > //samar is not a key
 > }
-```
+> ```
 or
 > ```Go
 > if age, ok := ages["sam"]; !ok {}
@@ -320,15 +320,15 @@ or
 Сет как таковой нет в golang, но можно использовать map
 > ```Go
 >     mySet := make(map[string]interface{})
-
+>
 >     // Добавляем элементы в множество
 >     mySet["banana"] = nil
-
+>
 >     // Проверяем наличие элемента в множестве
 >     if _, ok := mySet["banana"]; ok {
 >         fmt.Println("Banana exists in the set")
 >     }
-
+>
 > ```
 ## Struct
 ### Инициализация
@@ -447,16 +447,16 @@ omitempty - ставиться тогда, когда мы не хотим ко�
 > ``` 
 ### функция внутри функции 
 > ```Go
-
+>
 > func outerFunction() {
 > 	outerVariable := "Я внешняя функция"
-
+>
 > 	// Вложенная функция
 > 	innerFunction := func() {
 > 		fmt.Println(outerVariable) // Имеет доступ к outerVariable
 > 		fmt.Println("Я вложенная функция")
 > 	}
-
+>
 > 	// Вызываем вложенную функцию
 > 	innerFunction()
 > }
@@ -496,12 +496,12 @@ fmt.Errorf() - функция который дописывает ошибку �
 > type MyStruct struct {
 >     Value int
 > }
-
+>
 > // Метод для структуры MyStruct
 > func (s MyStruct) MyMethod() {
 >     fmt.Println("Значение:", s.Value)
 > }
-
+>
 > // Если мы хотим работать с указателям нашего класса, чтобы менять его то в receiver наш класс указываем как указатель
 > func (s *MyStruct) Square() int{
 >     s.Value = s.Value * s.Value
@@ -521,5 +521,5 @@ fmt.Errorf() - функция который дописывает ошибку �
 > 	}
 > 	return sum
 > }
-
+>
 > ```
