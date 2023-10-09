@@ -552,3 +552,7 @@ fmt.Errorf() - функция который дописывает ошибку �
 > a.Sum(b.MyStruct)
 > fmt.Println(a.Value)//7
 > ```
+Example of use:
+```Go
+var cah
+```
