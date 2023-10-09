@@ -553,6 +553,16 @@ fmt.Errorf() - функция который дописывает ошибку �
 > fmt.Println(a.Value)//7
 > ```
 Example of use:
-```Go
-var cah
-```
+> ```Go
+
+> var cache = struct {
+> 	sync.Mutex
+> 	mapping map[string]string
+> }{
+> 	mapping: make(map[string]string),
+> }
+
+> //теперь мы можем делать lock и unclock легче
+> cache.Lock()
+> cache.Unlock()
+> ```
