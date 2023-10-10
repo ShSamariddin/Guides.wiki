@@ -554,15 +554,89 @@ fmt.Errorf() - функция который дописывает ошибку �
 > ```
 Example of use:
 > ```Go
-
+>
 > var cache = struct {
 > 	sync.Mutex
 > 	mapping map[string]string
 > }{
 > 	mapping: make(map[string]string),
 > }
-
+>
 > //теперь мы можем делать lock и unclock легче
 > cache.Lock()
 > cache.Unlock()
+> ```
+
+### Method Values
+Это способ превратить метод в функцию
+>```Go
+> x := a.mul(b)
+> fun := a.mul()
+> y = fun(b)
+> // x == y
+>```
+
+## Encapsulation 
+Если написать имя маленькими буквами то метод или поля станут приватными вне пакета
+> ```Go
+> type Counter struct{ n int }
+> func (c * Counter) increment() { n++ }
+> ``` 
+## Interface
+Предположим, у нас есть два разных класса, которые имеют что-то общее, например, круг и прямоугольник, у этих классов есть общий метод area
+```Go> 
+> type circle struct {
+> 	radius float64
+> }
+>
+> type rect struct {
+> 	width  float64
+> 	height float64
+> }
+>
+> func (r rect) area() float64 {
+> 	return r.width * r.height
+> }
+>
+> func (c circle) area() float64 {
+> 	return math.Pi * c.radius * c.radius
+> } 
+> ```
+и вы хотите создать слайс, в котором есть и circle и rect и чтобы у вас было возможность вызывать метод  area
+> ```Go
+> c := circle{radius: 4.5}
+> r := rect{width: 5, height: 7}
+> shapes := []my_type{c, r}}
+> ```
+my_type это тип который является интерфейсом у которого есть метод area. 
+Любой класс который "наследуется" от интерфейса должен имеет все методы интерфейса
+Теперь реализуем этот интерфейс: 
+
+> ```Go
+> type shape interface {
+>    area() float64
+> }
+> c := circle{radius: 4.5}
+> r := rect{width: 5, height: 7}
+> shapes := []shape{c, r}
+> for _, shape := range shapes{
+>     fmt.Println(shape.area())
+> }
+``` 
+### Type Assertions
+проверить что интерфейс является тем типом, который нам нужен
+> ```Go
+> var w io.Writer
+> w = os.Stdout
+> f := w.(*os.File) // succes
+> c := w.(*bytes.Buffer) //panic - прогрмма упадет
+> ```
+Скастить один интерфейс к другому
+
+> ```Go
+> var w io.Writer
+> w = os.Stdout
+> rw := w.(io.ReadWrite)// succes rw = io.ReadWrite
+> w = new(ByteCounter)
+> rw = w.(io.ReadWriter)//panic программа упадет
 > ```
