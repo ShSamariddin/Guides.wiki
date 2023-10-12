@@ -640,3 +640,39 @@ my_type это тип который является интерфейсом у 
 > w = new(ByteCounter)
 > rw = w.(io.ReadWriter)//panic программа упадет
 > ```
+
+### Type switches 
+Это способ распознать тип интерфейса и если надо то скастить в базовый класс 
+В примере ниже мы распознаем тип и делаем из типа string 
+> ```Go
+> func sqlQuote(x interface{}){
+>   switch v := x.(type) {
+>      case nil:
+>         return nil
+>      case int, uint:
+>         return fmt.Sprintf("%d, v)
+>      case bool:
+>         if v {
+>             return "TRUE"
+>         }
+>         return "FALSE"
+>      default:
+>         panic(fmt.Sprintf("unexpected type %T: %v", v, v)
+>   }
+> }
+> ```
+## Panic, defer 
+Есть такая фича который называется panic. Это такая же фича как try catch. Когда кидается паника мы поднимаемся по стектрейсу и выполняем все defer
+Пример: Здесь мы вызываем функцию callSomeFunc, которая вызывает панику. Поскольку перед вызовом этой функции мы открыли файл, необходимо обеспечить его закрытие. Однако в данном коде файл не будет закрыт.
+> ```Go
+> src, err := os.Open(file)
+> if err != nil {
+>     return
+> }
+> callSomeFunc()//panic
+> src.Close()
+> ```
+Для того, чтобы закрыть файл нужен defer. Это флаг который ставиться перед вызовам функции. Она выполняется всегда когда программа падает с паникой. Все defer-ы выполняется в обратном порядке
+> ```Go
+> defer src.Close()
+> ```
