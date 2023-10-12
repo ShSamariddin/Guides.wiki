@@ -622,7 +622,7 @@ my_type это тип который является интерфейсом у 
 > for _, shape := range shapes{
 >     fmt.Println(shape.area())
 > }
-``` 
+>``` 
 ### Type Assertions
 проверить что интерфейс является тем типом, который нам нужен
 > ```Go
