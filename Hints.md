@@ -6,6 +6,12 @@
 5. **build**: `res := make([]rune, 0) for _, c := range s {res = append(res, c)} return string(res)`
 ### slice
 1. **reverse**: `slices.Reverse(sl)`
+2. **sort**
+ * `sort.Ints(arr)`
+ * `sort.Slice(employees, func(i, j int) bool {
+        return employees[i].Age < employees[j].Age
+    })`
+
 ### Priority Queue
 ```golang
 type MaxHeap []int
